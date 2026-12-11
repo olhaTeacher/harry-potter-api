@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гаррі Поттер — персонажі</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>⚡ Персонажі Гаррі Поттера</h1>
+    <p>Дані з <a href="https://hp-api.onrender.com" target="_blank">HP-API</a></p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <input type="text" id="search" placeholder="Пошук персонажа або актора...">
+
+      <div class="group">
+        <span>Сортування:</span>
+        <button class="sort-btn" data-sort="name-asc">Ім'я А–Я</button>
+        <button class="sort-btn" data-sort="name-desc">Ім'я Я–А</button>
+        <button class="sort-btn" data-sort="year-asc">Старші спочатку</button>
+        <button class="sort-btn" data-sort="year-desc">Молодші спочатку</button>
+      </div>
+
+      <div class="group">
+        <span>Факультет:</span>
+        <button class="house-btn active" data-house="all">Усі</button>
+        <button class="house-btn" data-house="Gryffindor">Ґрифіндор</button>
+        <button class="house-btn" data-house="Slytherin">Слизерин</button>
+        <button class="house-btn" data-house="Ravenclaw">Рейвенклов</button>
+        <button class="house-btn" data-house="Hufflepuff">Гафелпаф</button>
+      </div>
+    </section>
+
+    <p id="status">Завантаження... (перший запит може тривати до 30 секунд)</p>
+    <div id="characters" class="grid"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

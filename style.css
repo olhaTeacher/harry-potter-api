@@ -1,0 +1,233 @@
+@import url("https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Rubik:wght@400;500;700&display=swap");
+
+:root {
+  --night: #0f1020;
+  --gold: #d4a843;
+  --gold-light: #f3d27a;
+  --parchment: #f5ead2;
+  --ink: #1b1410;
+  --gryffindor: #a3121d;
+  --slytherin: #1f6b3a;
+  --ravenclaw: #233a8a;
+  --hufflepuff: #e8b923;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Rubik", sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  background-color: var(--night);
+  /* нічне небо з золотим сяйвом */
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(212, 168, 67, 0.35), transparent 45%),
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #ffe9b0, transparent),
+    radial-gradient(1.5px 1.5px at 200px 150px, #fff, transparent),
+    radial-gradient(1px 1px at 300px 40px, #fff, transparent);
+  background-size: 100% 100%, 340px 200px, 340px 200px, 340px 200px, 340px 200px;
+}
+
+/* ---------- Шапка ---------- */
+header {
+  text-align: center;
+  padding: 48px 16px 24px;
+}
+
+header h1 {
+  font-family: "Philosopher", serif;
+  font-weight: 700;
+  font-size: clamp(34px, 6vw, 64px);
+  line-height: 1.1;
+  color: var(--gold-light);
+  text-shadow:
+    3px 3px 0 var(--ink),
+    0 0 28px rgba(243, 210, 122, 0.55);
+}
+
+header p {
+  margin-top: 12px;
+  color: #b9b3a3;
+  font-size: 14px;
+}
+
+header a {
+  color: var(--gold-light);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ---------- Панель керування ---------- */
+.controls {
+  background: var(--parchment);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--gold);
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#search {
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 17px;
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  background: #fffaf0;
+  outline: none;
+}
+
+#search:focus {
+  box-shadow: 4px 4px 0 var(--gryffindor);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.group span {
+  font-family: "Philosopher", serif;
+  font-weight: 700;
+  font-size: 18px;
+  margin-right: 6px;
+}
+
+button {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fffaf0;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.15s;
+}
+
+button:hover {
+  background: var(--gold-light);
+}
+
+button:active,
+button.active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+button.active {
+  background: var(--gold);
+}
+
+#status {
+  font-family: "Philosopher", serif;
+  font-size: 20px;
+  color: var(--gold-light);
+  margin-bottom: 18px;
+}
+
+/* ---------- Картки ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 26px;
+}
+
+.card {
+  position: relative;
+  background: var(--parchment);
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:nth-child(odd):hover {
+  transform: rotate(-1.5deg) translateY(-4px);
+}
+
+.card:nth-child(even):hover {
+  transform: rotate(1.5deg) translateY(-4px);
+}
+
+.card:hover {
+  box-shadow: 10px 10px 0 var(--gold);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 3px solid var(--ink);
+  filter: sepia(0.15);
+}
+
+.card-body {
+  padding: 14px;
+}
+
+.card-body h3 {
+  font-family: "Philosopher", serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.card-body .role {
+  font-size: 13px;
+  font-style: italic;
+  color: #7a6a55;
+  margin-bottom: 10px;
+}
+
+.card-body p {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.card-body b {
+  color: #6b5a44;
+  font-weight: 500;
+}
+
+/* Наліпка з факультетом */
+.badge {
+  z-index: 2;
+  position: absolute;
+  top: 12px;
+  left: -4px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-4deg);
+}
+
+.badge.Gryffindor { background: var(--gryffindor); }
+.badge.Slytherin  { background: var(--slytherin); }
+.badge.Ravenclaw  { background: var(--ravenclaw); }
+.badge.Hufflepuff { background: var(--hufflepuff); color: var(--ink); }
+.badge.none       { background: #8a8174; }
